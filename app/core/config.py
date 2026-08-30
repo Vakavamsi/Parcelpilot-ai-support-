@@ -28,17 +28,35 @@ BUSINESS_HOUR_START = 9
 BUSINESS_HOUR_END = 18
 BUSINESS_DAYS = [0, 1, 2, 3, 4]  # Monday=0 through Friday=4
 
+
+def _get_config_value(key: str, default: str = "") -> str:
+    """Retrieve configuration from os.environ or streamlit.secrets."""
+    val = os.getenv(key)
+    if val:
+        return val
+    try:
+        import streamlit as st
+        if hasattr(st, "secrets") and key in st.secrets:
+            return str(st.secrets[key])
+    except Exception:
+        pass
+    return default
+
+
 # ── LLM configuration ──────────────────────────────────────────────────────────
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").lower()
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o")
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
-GOOGLE_MODEL = os.getenv("GOOGLE_MODEL", "gemini-2.0-flash")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+LLM_PROVIDER = _get_config_value("LLM_PROVIDER", "groq").lower()
+
+GROQ_API_KEY = _get_config_value("GROQ_API_KEY", "")
+GROQ_MODEL = _get_config_value("GROQ_MODEL", "openai/gpt-oss-120b")
+
+GOOGLE_API_KEY = _get_config_value("GOOGLE_API_KEY", "")
+GOOGLE_MODEL = _get_config_value("GOOGLE_MODEL", "gemini-2.0-flash")
+
+OPENAI_API_KEY = _get_config_value("OPENAI_API_KEY", "")
+OPENAI_MODEL = _get_config_value("OPENAI_MODEL", "gpt-4o")
 
 # ── Logging ─────────────────────────────────────────────────────────────────────
-LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+LOG_LEVEL = _get_config_value("LOG_LEVEL", "INFO")
 
 
 def get_reference_time() -> datetime:
