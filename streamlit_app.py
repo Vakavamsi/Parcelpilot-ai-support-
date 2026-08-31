@@ -1,10 +1,4 @@
-"""Root entry point for ParcelPilot Streamlit Application.
-
-Allows running either:
-    streamlit run streamlit_app.py
-or:
-    streamlit run app/ui/chat.py
-"""
+"""Root entry point for ParcelPilot Streamlit Application."""
 
 import sys
 from pathlib import Path
@@ -14,5 +8,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-# Run the main chat UI
-from app.ui import chat
+import streamlit as st
+from app.ui.chat import main
+
+if __name__ == "__main__":
+    main()
+else:
+    main()
